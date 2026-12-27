@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Глубокий темный цвет для нижней части сайта */
+    background-color: #121214; 
+    color: #ffffff;
+    font-family: "Montserrat", sans-serif;
+}
+
+/* Настройки идеального фонового контейнера */
+.bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Высота фона — ровно один экран (100% видимого окна) */
+    height: 100vh; 
+    z-index: -1; /* Уводит картинку на самый задний план */
+    
+    /* Эффект: Картинка машины + плавное размытие в темноту к низу экрана */
+    background: linear-gradient(to bottom, rgba(18, 18, 20, 0.2) 60%, #121214 100%), 
+                url('../image/avto.png');
+    
+    background-size: cover; /* Картинка заполнит экран без искажений */
+    background-position: center top; /* Машина центрируется по верхнему краю */
+    background-repeat: no-repeat;
+}
+
+button, textarea, input, select {
+    transition: box-shadow ease 0.4s;
+}
+
+button:hover, textarea:hover, input:hover, select:hover {
+    box-shadow: #96969690 0px 0px 5px 5px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 100px;
+    background-color: #424242; 
+    color: white;
+    border: solid white 1px;
+}
+
+textarea {
+    background-color: #424242; 
+    color: white;
+    border: solid white 1px;
+    border-radius: 5px;
+}
+
+button:not(.btnmenu) {
+    padding: 10px;
+    border-radius: 100px;
+    background-color: #424242; 
+    color: white;
+    border: solid white 1px;
+    margin-top: 10px;
+}
+
+td {
+    padding: 10px;
+    
+}
+
+table,tr,td {
+    border: solid 2px rgb(255, 255, 255);
+}
+table {
+    padding: 100px;
+}
+
+tbody tr {
+    transition: background-color .4s ease;
+    cursor: pointer;
+}
+tbody tr:hover {
+    background-color: rgb(88, 88, 88);
+    color: rgb(255, 255, 255);
+}
+
+
+@media screen and (max-width: 768px) {
+    
+    /* 1. Адаптация Шапки — делаем её компактной сеткой */
+    header {
+        height: auto; 
+        padding: 10px 0;
+    }
+
+    .up-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* Кнопки «Слоган» и «Услуги» встанут в один ряд */
+        grid-template-rows: auto auto;
+        gap: 8px;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    /* Первые две кнопки выстраиваем в верхний ряд */
+    .up-menu a:nth-child(1) { grid-column: 1; }
+    .up-menu a:nth-child(2) { grid-column: 2; }
+
+    /* Кнопку «Оставить заявку» растягиваем на весь второй ряд */
+    .up-menu a:nth-child(3) { 
+        grid-column: 1 / span 2; 
+        width: 100% !important;
+    }
+
+    .up-menu a.left-button {
+        text-align: center;
+        padding: 10px 5px; /* Делаем кнопки менее высокими */
+        font-size: 14px; /* Слегка уменьшаем шрифт, чтобы текст не переносился */
+        box-sizing: border-box;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Кнопка-бургер меню встает в самый низ шапки по центру */
+    .down-menu {
+        grid-column: 1 / span 2;
+        width: 100%;
+        height: 40px;
+        justify-content: center;
+        margin-top: 4px;
+    }
+
+    .btnmenu {
+        max-width: 60px; /* Делаем кнопку компактным квадратом по центру */
+        height: 40px;
+        padding: 0;
+    }
+
+    .down-menu-content {
+        left: 50%;
+        right: auto;
+        top: 100%;
+        transform: translateX(-50%) translateY(-10px);
+        min-width: 220px;
+        text-align: center;
+    }
+
+    .down-menu.active .down-menu-content {
+        transform: translateX(-50%) translateY(5px);
+    }
+
+    /* 2. Исправление наложения на главный блок */
+    main {
+        padding-top: 20px !important; /* Убираем жесткий 10vh, чтобы контент не уезжал под шапку */
+    }
+
+    .image-div {
+        height: auto;
+        padding: 20px 0;
+    }
+
+    .in-image-div {
+        width: 90%;
+        height: auto;
+        padding: 25px 15px;
+        font-size: 15px;
+        box-shadow: #96969690 0px 5px 0px 4px;
+    }
+
+    /* 3. Блок услуг */
+    .service-container {
+        height: auto;
+        padding: 30px 10px;
+    }
+
+    .service-list {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .service-card {
+        width: 100% !important;
+        max-width: 320px;
+    }
+
+    .service-card img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    #category-list {
+        width: 90%;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    /* 4. Форма создания заявки */
+    .application-container {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .application {
+        width: 90%;
+    }
+
+    form {
+        width: 100%;
+        padding: 20px 15px;
+        box-sizing: border-box;
+    }
+
+    form input, 
+    form select, 
+    form textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 12px;
+    }
+
+     .application {
+        width: 95% !important; 
+        max-width: 500px; 
+        display: block; 
+    }
+
+    form {
+        width: 100% !important; 
+        padding: 20px !important; 
+        box-sizing: border-box !important;
+    }
+
+    form input, 
+    form select, 
+    form textarea {
+        width: 100% !important; 
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        display: block !important;
+    }
+
+    form label {
+        display: block !important;
+        width: 100% !important;
+        text-align: left; 
+        padding-left: 0 !important;
+    }
+}
+
+@media screen and (max-width: 414px) {
+    .in-image-div {
+        font-size: 14px;
+    }
+    
+    form h2, .service h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+}

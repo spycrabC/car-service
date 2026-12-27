@@ -1,0 +1,8 @@
+@import url("style_status.css");
+
+#loginp {
+    display: none;
+    opacity: 0;
+    color: rgb(253, 62, 62);
+    transition: opacity .4s ease;
+}

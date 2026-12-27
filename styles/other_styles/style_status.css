@@ -1,0 +1,33 @@
+@import url("../base.css");
+@import url("../header.css");
+@import url("../footer.css");
+
+
+
+main {
+    background-color: rgb(54, 54, 54);
+    width: 100%;
+    
+    min-height: calc(100vh - 160px); 
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    box-sizing: border-box; 
+}
+
+form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 320px;
+    z-index: 0;
+}
+
+.model-overlay {
+    display: fixed;
+}

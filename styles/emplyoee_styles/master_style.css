@@ -1,0 +1,16 @@
+@import url("dispacth_style.css");
+
+
+#form{
+    background-color: rgb(92, 92, 92);
+    border-radius: 5px;
+    padding: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+select, input {
+    margin: 20px;
+}
